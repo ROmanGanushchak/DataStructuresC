@@ -44,6 +44,13 @@ private:
 public:
     int n, _n;
     vector<ll> lazy, v;
+    void init(int _n) {
+        this->_n = _n;
+        for (n = 1; n < _n; n <<= 1);
+        v.resize(2*n, 0);
+        lazy.resize(2*n, -1);
+    }
+
     void init(const vector<ll>& arr) {
         _n = (ll) arr.size();
         for (n = 1; n < _n; n <<= 1);
