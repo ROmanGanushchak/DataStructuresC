@@ -5,6 +5,7 @@
 #include <array>
 using namespace std;
 
+// LCA via binary lifting + tin/tout: O(N log N) init, O(log N) lca, O(1) is_parent.
 // not tested yet
 #define ll long long
 constexpr int L = 20; /*! change depending on the size, should equal to ceil(log2(SIZE)), 

@@ -1,5 +1,6 @@
 #include "types.h"
 
+// 2-SAT via Tarjan SCC: O(N + M). Negate x with ~x; solve() fills values[0..N-1].
 struct TwoSat {
 	int N, t = 0, c = 0;
     V<Vi> g;

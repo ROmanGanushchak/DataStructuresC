@@ -2,7 +2,7 @@
 #include <algorithm>
 #include <vector>
 using namespace std;
-/* Allows to find the biggest sum of any interval in the array, whose values might be chagned */
+// Dynamic max subarray sum (>= 0): O(N) init, O(log N) point upd, O(1) global max.
 
 struct Node {
     int sum, pref, suf, best;

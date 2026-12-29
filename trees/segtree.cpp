@@ -2,6 +2,7 @@
 #include <stdio.h>
 using namespace std;
 
+// Iterative SegTree (range sum [a, b], point set): O(N) init, O(log N) get/update.
 #define ll long long
 #define llu unsigned long long
 class SegTree {

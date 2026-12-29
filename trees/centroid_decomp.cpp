@@ -1,6 +1,6 @@
 #include "../types.h"
 
-// Centroid Decomposition on 0-indexed tree: O(N log N).
+// Centroid Decomposition (0-indexed): O(N log N) build, O(log N) ancestors/node.
 // Supports both:
 //   1) Online centroid-tree queries via cpar[] and anc[u] = {(centroid, dist)}.
 //   2) Static D&C on paths through c (replace dfs_dist with per-subtree loop).

@@ -1,8 +1,5 @@
 #include "../types.h"
-// allows to find all strong components of directed graph (the ones 
-// where all vertices are reachable from any other vertex), in
-// O(n + m) time, works by counting tout of dfs and then going
-// in decreasing order of tout
+// Kosaraju SCC + condensation DAG: O(V + E). Two DFS passes (G, then G^T).
 
 vector<bool> visited;
 

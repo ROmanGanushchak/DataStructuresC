@@ -5,8 +5,8 @@
 #include <climits>
 using namespace std;
 
+// Bellman-Ford: O(V * E). SSSP with negative weights + neg-cycle check.
 void bellman_ford(vector<tuple<int, int, int>>& edges, int n, int start) {
-    // Complexity: O(n*m)
     vector<int> dist(n, INT_MAX);
     dist[start] = 0;
     for (int i=0; i<n-1; i++) {
@@ -27,6 +27,7 @@ void bellman_ford(vector<tuple<int, int, int>>& edges, int n, int start) {
     }
 }
 
+// Dijkstra: O((V + E) log V). SSSP for non-negative edge weights.
 void dijkstra() {
     int n; scanf("%d", &n);
 

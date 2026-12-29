@@ -6,10 +6,8 @@
 #include <bitset>
 using namespace std;
 
-/* given multiset of numbers finds the closest smaller number to k that 
-    can be constructed as sum of subset of multiset 
-    O(k*sqrt(n)) */
-/*source: https://codeforces.com/blog/entry/146172 E2 */
+// Max subset sum <= k (-1 if none) via binary-split + bitset: O(N + k*sqrt(S)/64).
+// source: https://codeforces.com/blog/entry/146172 E2
 
 #define MAX_K 200001
 template<int maxn>

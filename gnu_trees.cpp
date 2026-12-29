@@ -71,7 +71,7 @@ void demo_custom_tree() {
     ll sum_lt_10 = s.prefix_sum(10); // 10 (3 + 7); range [l, r) = pre(r) - pre(l)
 }
 
-// 3. Patricia Trie (prefix search on strings; replace null_type with Val for map)
+// 3. Patricia Trie (string prefix search; swap null_type->Val for map): O(|s|) ops
 using ptrie = pbds::trie<str, pbds::null_type, pbds::trie_string_access_traits<>,
                          pbds::pat_trie_tag, pbds::trie_prefix_search_node_update>;
 
@@ -82,7 +82,7 @@ void demo_trie() {
     for (auto it = l; it != r; ++it) cout << *it << "\n"; // "car", "cat"
 }
 
-// 4. Pairing Heap (mergeable priority queue with decrease-key & arbitrary erase)
+// 4. Pairing Heap (mergeable PQ): O(1) push/join, O(log n) amort pop/modify/erase
 template<class T, class Cmp = less<T>>
 using heap = pbds::priority_queue<T, Cmp, pbds::pairing_heap_tag>;
 

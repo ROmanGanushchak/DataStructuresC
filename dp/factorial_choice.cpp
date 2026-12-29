@@ -1,3 +1,5 @@
+// C(n, k) & modPow (prime MOD): modPow O(log b), initFactorials O(MAXN),
+// choice O(1), manual_choice[_mod] O(min(k, n-k)).
 #define ll long long
 #define MOD (ll)(1000000007)
 #define MAXN (int)(2*1e5+1)

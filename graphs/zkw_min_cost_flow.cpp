@@ -1,7 +1,6 @@
 #include "../types.h"
 
-// O((F + V·C) · E)
-// does not support negative edges
+// MCMF via ZKW (primal-dual DFS + relabel): O((F + V*C)*E). Non-neg costs only.
 template <int MAXN = 1000, int MAXM = 100000>
 struct zkw_flow {
   static constexpr ll INF = LLONG_MAX / 4;

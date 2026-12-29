@@ -15,7 +15,7 @@ import html
 
 folder = "../"
 output_pdf = "merged_cpp_files.pdf"
-subfolders = ["", "dp", "graphs", "written"]
+subfolders = ["", "dp", "graphs", "trees", "written"]
 cpp_files = [
     os.path.join(sub, f)
     for sub in subfolders

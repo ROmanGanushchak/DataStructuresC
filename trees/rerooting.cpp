@@ -1,8 +1,7 @@
 // https://codeforces.com/blog/entry/124286
 #include "../types.h"
 
-// allows to solve problems where u have botoom-up dp and u need to bruteforce solution for all roots or roots without 1 edge
-// Rerooting DP on a 0-indexed tree g. Time: O(sum(deg(u) * log(deg(u)))) <= O(N log N)
+// Rerooting DP (all roots & edge subtrees): O(sum(deg log deg)) <= O(N log N).
 // Callbacks: Agg and Res can be custom structs
 //   base(u)                -> Agg : initial aggregate for vertex u with no neighbors merged
 //   merge(agg, val, u, ei) -> Agg : merge neighbor's DP value val (via edge g[u][ei]) into agg

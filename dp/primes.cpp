@@ -1,5 +1,6 @@
 #include "../types.h"
 
+// Prime factorization via trial division (with multiplicity): O(sqrt(n)).
 vector<int> factors(int n) {
     vector<int> f;
     for (int x = 2; x*x <= n; x++) {

@@ -1,6 +1,6 @@
 #include "../types.h"
 
-// Heavy-Light Decomposition (0-indexed tree): O(N) build, O(log N) ranges/LCA.
+// HLD (0-indexed tree): O(N) build, O(log N) segs/LCA (O(log^2 N) w/ SegTree).
 // EDGES=true stores edge (u, v) at deeper node (pos[dep[u] > dep[v] ? u : v]).
 template <bool EDGES = false>
 struct HLD {
@@ -40,7 +40,7 @@ struct HLD {
     int lca(int u, int v) { return path(u, v, [](int, int) {}); }
 };
 
-// Simple point-update / range-query SegTree (swap for LazySegTree for path upd)
+// Iterative SegTree (point set, range query): O(log N) (use LazySeg for path upd)
 using T = ll;
 const T ID = 0;                    // ! 0(sum/xor), LLONG_MIN(max), LLONG_MAX(min)
 T comb(T a, T b) { return a + b; } // ! commutative: a+b, max, min, a^b, gcd

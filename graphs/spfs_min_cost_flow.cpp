@@ -1,7 +1,6 @@
 #include "../types.h"
 
-// O(F · V · E)
-// does support negative edges (not cycles)
+// MCMF via SPFA: O(F * V * E). Supports negative edge costs (no negative cycles).
 template <int MAXN = 1000, int MAXM = 100000>
 struct minimum_cost_flow {
     static constexpr ll INF = LLONG_MAX / 4;

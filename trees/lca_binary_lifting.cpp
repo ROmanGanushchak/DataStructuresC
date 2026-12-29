@@ -1,4 +1,5 @@
 #include "../types.h"
+// LCA via binary lifting (parent arr, root->n): O(N log N) build, O(log N) query.
 constexpr int L = 18;
 array<Vi, L> parent; // size is Lx(N+1)
 Vi depth;

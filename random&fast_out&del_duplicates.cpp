@@ -1,5 +1,6 @@
 #include "types.h"
 
+// Utilities: MT19937 RNG O(1), dedup (sort+unique) O(N log N), buffered output O(N).
 mt19937 rng(chrono::steady_clock::now().time_since_epoch().count());
 int get_random() {
     int min = 0, max = 10;

@@ -1,5 +1,6 @@
 #include "../types.h"
 
+// Strictly LIS length: O(N^2) as written (O(N log N) if binary-searching d).
 int lis(Vi& a) {
     int n = a.size();
     const int INF = 1e9;

@@ -1,7 +1,7 @@
 #include <vector>
 #include <stdio.h>
 using namespace std;
-/* A subarray sum dynamic data structure */
+// Fenwick Tree (BIT, 0-indexed): O(N) init, O(log N) add / prefix sum / lift.
 
 #define ll long long
 class FenwickTree {

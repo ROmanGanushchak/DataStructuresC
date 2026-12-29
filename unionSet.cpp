@@ -1,4 +1,5 @@
 #include "types.h"
+// DSU (path compression + union by size): O(N) init, O(alpha(N)) amort find/unite.
 class UnionSet {
 public:
     #define DP_SIZE 100001

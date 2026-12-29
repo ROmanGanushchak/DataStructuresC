@@ -1,5 +1,6 @@
 #include "types.h"
 
+// Z-function: O(N). z[i] = LCP(s, s[i..]) for i > 0, z[0] = 0.
 Vi z_function(string& s) {
     int n = s.size();
     Vi z(n);

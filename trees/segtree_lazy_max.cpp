@@ -3,6 +3,7 @@
 #include <stdio.h>
 using namespace std;
 
+// Lazy SegTree (range add/max [ql, qr]): O(N) init, O(log N) upd/max/first_neg.
 #define ll long long
 class LazySegTree {
 private:

@@ -1,9 +1,9 @@
 #include "types.h"
 
-// All return argmin of unimodal f on [l, r] (strictly down, then strictly up; plateaus break it).
+// Unimodal argmin on [l, r] (no plateaus): O(T(f) * log(r - l)).
 // tsearch: ints, ~2*log2(n) calls of f. Default choice.
 // fsearch: ints, Fibonacci, ~1.44*log2(n) calls. Use when f is expensive (e.g. O(n) per call).
-// gsearch: reals, golden-section, 1 call per iteration (ternary needs 2). Use for doubles.
+// gsearch: reals, golden-section, O(T(f)*it), 1 call/iter (vs 2). For doubles.
 
 template<class F> int tsearch(int l, int r, F f) {
     while (l < r) {

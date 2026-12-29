@@ -3,6 +3,7 @@
 #include <stdio.h>
 using namespace std;
 
+// Lazy SegTree (range add/sum [ql, qr]): O(N) init, O(log N) update/query.
 #define ll long long
 class LazySegTree {
 private:

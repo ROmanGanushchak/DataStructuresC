@@ -1,3 +1,4 @@
+// 2D Geometry (CP4): O(1) point/line/vec/circle ops; O(N) polygon area & isConvex.
 // #include <bits/stdc++.h>
 #include <bitset>
 #include <climits>
