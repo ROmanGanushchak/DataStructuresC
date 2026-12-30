@@ -6,8 +6,8 @@
 //   Bipartite matching:     O(V * E)  (since F <= V)
 struct FordFulkerson {
     struct E { int to, rev; ll c; };
-    vector<vector<E>> g;
-    vector<int> vis;
+    V<V<E>> g;
+    Vi vis;
     int timer = 0;
     ll mx = 0;
 

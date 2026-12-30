@@ -1,20 +1,14 @@
-#include <cassert>
-#include <vector>
-#include <stdio.h>
-#include <math.h>
-#include <array>
-using namespace std;
+#include "../types.h"
 
 // LCA via binary lifting + tin/tout: O(N log N) init, O(log N) lca, O(1) is_parent.
 // not tested yet
-#define ll long long
 constexpr int L = 20; /*! change depending on the size, should equal to ceil(log2(SIZE)), 
     where SIZE is max depth + 1*/
 class LCA {
 private:
     int l, timer;
-    vector<int> tin, tout;
-    void dfs(vector<vector<int>>& adj, int v, int p) {
+    Vi tin, tout;
+    void dfs(V<Vi>& adj, int v, int p) {
         tin[v] = timer++;
         up[v][0] = p;
         for (int i=1; i<=l; i++)
@@ -26,11 +20,11 @@ private:
         tout[v] = timer++;
     }
 public:
-    vector<array<int, L+1>> up;
+    V<array<int, L+1>> up;
     bool is_parent(int v, int u) {
         return tin[v] <= tin[u] && tout[u] <= tout[v];
     }
-    void init(vector<vector<int>>& adj, int root) {
+    void init(V<Vi>& adj, int root) {
         int n = adj.size();
         l = ceil(log2(n));
         assert(l <= L);
@@ -54,7 +48,7 @@ public:
 
 int main() {
     int n; scanf("%d", &n);
-    vector<vector<int>> adj(n);
+    V<Vi> adj(n);
     for (int i=1; i<n; i++) {
         int a, b; scanf("%d %d", &a, &b);
         adj[a].push_back(b);

@@ -6,8 +6,8 @@
 //   Unit network / Bipartite matching: O(E * sqrt(V))
 struct Dinic {
     struct E { int to, rev; ll c; };
-    vector<vector<E>> g;
-    vector<int> lvl, ptr, q;
+    V<V<E>> g;
+    Vi lvl, ptr, q;
     ll mx = 0;
 
     Dinic(int n) : g(n), lvl(n), ptr(n), q(n) {}

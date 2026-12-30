@@ -1,21 +1,5 @@
 // 2D Geometry (CP4): O(1) point/line/vec/circle ops; O(N) polygon area & isConvex.
-// #include <bits/stdc++.h>
-#include <bitset>
-#include <climits>
-#include <cstdint>
-#include <cstdio>
-#include <assert.h>
-#include <algorithm>
-#include <iostream>
-#include <sstream>
-#include <queue>
-#include <unordered_set>
-#include <vector>
-#include <numeric>
-#include <cmath>
-#include <cstdlib>  // for rand() and srand()
-#include <ctime>    // for time()
-using namespace std;
+#include "../types.h"
 
 struct point {
     double x, y;
@@ -147,7 +131,7 @@ bool circle2PtsRad(point p1, point p2, double r, point &c) {
 // Poligon
 // returns the area of polygon P
 // P must be closed: the first point is repeated as the last one (P[0] == P[n-1])
-double area(const vector<point> &P) {
+double area(const V<point> &P) {
     double ans = 0.0;
     for (int i = 0; i < (int)P.size()-1; ++i) // Shoelace formula
         ans += (P[i].x*P[i+1].y - P[i+1].x*P[i].y);
@@ -157,7 +141,7 @@ double area(const vector<point> &P) {
 // returns true if we always make the same turn
 // while examining all the edges of the polygon one by one
 // P must be closed: the first point is repeated as the last one (P[0] == P[n-1])
-bool isConvex(const vector<point> &P) {
+bool isConvex(const V<point> &P) {
     int n = (int)P.size();
     // a point/sz=2 or a line/sz=3 is not convex
     if (n <= 3) return false;

@@ -1,15 +1,11 @@
-#include <vector>
-#include <stdio.h>
-using namespace std;
+#include "../types.h"
 
 // Iterative SegTree (range sum [a, b], point set): O(N) init, O(log N) get/update.
-#define ll long long
-#define llu unsigned long long
 class SegTree {
 public:
     int n;
-    vector<ll> v;
-    void init(const vector<ll>& arr) {
+    Vl v;
+    void init(const Vl& arr) {
         ll _n = (ll) arr.size();
         for (n = 1; n < _n; n <<= 1);
         v.resize(2*n);
@@ -39,7 +35,7 @@ public:
 };
 
 int main() {
-    vector<ll> arr = {5, 8, 6, 3, 2, 7, 2, 6};
+    Vl arr = {5, 8, 6, 3, 2, 7, 2, 6};
     SegTree t;
     t.init(arr);
     printf("1: %lld\n", t.get(5, 7));

@@ -1,13 +1,10 @@
-#include <vector>
-#include <stdio.h>
-using namespace std;
+#include "../types.h"
 // Fenwick Tree (BIT, 0-indexed): O(N) init, O(log N) add / prefix sum / lift.
 
-#define ll long long
 class FenwickTree {
 public:
-    vector<ll> a;
-    void init(vector<ll>& arr) {
+    Vl a;
+    void init(Vl& arr) {
         a.resize(arr.size()+1);
         a[0] = 0;
         a[1] = arr[0];
@@ -54,7 +51,7 @@ public:
 };
 
 int main() {
-    vector<ll> arr = {1, 3, 4, 0, 0, 6, 1, 4, 2};
+    Vl arr = {1, 3, 4, 0, 0, 6, 1, 4, 2};
     FenwickTree tree;
     tree.init(arr);
     printf("%d\n", tree.binary_lifting(8));

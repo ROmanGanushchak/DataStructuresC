@@ -23,8 +23,8 @@ bool in(ll x) {   // true if x is an XOR of some subset of the added numbers
     return !x;
 }
 
-vector<ll> get() {  // the basis elements (non-empty slots), highest bit first if you reverse
-    vector<ll> v;
+Vl get() {  // the basis elements (non-empty slots), highest bit first if you reverse
+    Vl v;
     for (ll x : b) if (x) v.push_back(x);
     return v;
 }

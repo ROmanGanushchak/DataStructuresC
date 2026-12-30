@@ -1,17 +1,11 @@
-#include <climits>
-#include <cstdio>
-#include <assert.h>
-#include <algorithm>
-#include <vector>
-#include <bitset>
-using namespace std;
+#include "../types.h"
 
 // Max subset sum <= k (-1 if none) via binary-split + bitset: O(N + k*sqrt(S)/64).
 // source: https://codeforces.com/blog/entry/146172 E2
 
 #define MAX_K 200001
 template<int maxn>
-int knapsack(const vector<int>& a, int k) {
+int knapsack(const Vi& a, int k) {
     if (maxn <= k+1) return knapsack<min(MAX_K, maxn*2)>(a, k);
     int n = a.size();
     int sum = 0;
@@ -20,8 +14,8 @@ int knapsack(const vector<int>& a, int k) {
 
     // uses sqrt decompression
     int limit = sqrt(sum);
-    vector<int> cnts(limit, 0);
-    vector<int> to_add;
+    Vi cnts(limit, 0);
+    Vi to_add;
     for (int i=0; i<a.size(); i++) {
         if (a[i] < limit) {
             cnts[a[i]]++;
@@ -58,6 +52,6 @@ int knapsack(const vector<int>& a, int k) {
 }
 
 int main() {
-    vector<int> a = {2, 4, 8, 16, 32, 64, 128, 256, 512};
+    Vi a = {2, 4, 8, 16, 32, 64, 128, 256, 512};
     printf("%d\n", knapsack<1>(a, 1));
 }

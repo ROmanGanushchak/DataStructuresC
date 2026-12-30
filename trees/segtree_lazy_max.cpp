@@ -1,7 +1,4 @@
-#include <cassert>
-#include <vector>
-#include <stdio.h>
-using namespace std;
+#include "../types.h"
 
 // Lazy SegTree (range add/max [ql, qr]): O(N) init, O(log N) upd/max/first_neg.
 #define ll long long
@@ -61,8 +58,8 @@ private:
     }
 public:
     int n, _n;
-    vector<ll> lazy, v;
-    void init(const vector<ll>& arr) {
+    Vl lazy, v;
+    void init(const Vl& arr) {
         _n = (ll) arr.size();
         for (n = 1; n < _n; n <<= 1);
         v.resize(2*n);

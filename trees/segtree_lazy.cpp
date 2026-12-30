@@ -1,7 +1,4 @@
-#include <cassert>
-#include <vector>
-#include <stdio.h>
-using namespace std;
+#include "../types.h"
 
 // Lazy SegTree (range add/sum [ql, qr]): O(N) init, O(log N) update/query.
 #define ll long long
@@ -44,7 +41,7 @@ private:
     }
 public:
     int n, _n;
-    vector<ll> lazy, v;
+    Vl lazy, v;
     void init(int _n) {
         this->_n = _n;
         for (n = 1; n < _n; n <<= 1);
@@ -52,7 +49,7 @@ public:
         lazy.resize(2*n, -1);
     }
 
-    void init(const vector<ll>& arr) {
+    void init(const Vl& arr) {
         _n = (ll) arr.size();
         for (n = 1; n < _n; n <<= 1);
         v.resize(2*n);

@@ -1,7 +1,4 @@
-#include <assert.h>
-#include <algorithm>
-#include <vector>
-using namespace std;
+#include "types.h"
 // Dynamic max subarray sum (>= 0): O(N) init, O(log N) point upd, O(1) global max.
 
 struct Node {
@@ -10,7 +7,7 @@ struct Node {
 
 class SubTree {
 private:
-    vector<Node> ns;
+    V<Node> ns;
     int _n;
     Node merge(Node a, Node b) {
         return (Node) {

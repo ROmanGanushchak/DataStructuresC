@@ -1,9 +1,9 @@
 #include "../types.h"
 // Kosaraju SCC + condensation DAG: O(V + E). Two DFS passes (G, then G^T).
 
-vector<bool> visited;
+Vb visited;
 
-void dfs(int v, vector<vector<int>> const& adj, vector<int> &output) {
+void dfs(int v, V<Vi> const& adj, Vi &output) {
     visited[v] = true;
     for (auto u : adj[v])
         if (!visited[u])
@@ -17,7 +17,7 @@ void strongly_connected_components(V<Vi>& adj, V<Vi>& components, V<Vi>& adj_con
     int n = adj.size();
     components.clear(), adj_cond.clear();
 
-    vector<int> order; // will be a sorted list of G's vertices by exit time
+    Vi order; // will be a sorted list of G's vertices by exit time
 
     visited.assign(n, false);
 
@@ -27,7 +27,7 @@ void strongly_connected_components(V<Vi>& adj, V<Vi>& components, V<Vi>& adj_con
             dfs(i, adj, order);
 
     // create adjacency list of G^T
-    vector<vector<int>> adj_rev(n);
+    V<Vi> adj_rev(n);
     for (int v = 0; v < n; v++)
         for (int u : adj[v])
             adj_rev[u].push_back(v);
@@ -35,12 +35,12 @@ void strongly_connected_components(V<Vi>& adj, V<Vi>& components, V<Vi>& adj_con
     visited.assign(n, false);
     reverse(order.begin(), order.end());
 
-    vector<int> roots(n, 0); // gives the root vertex of a vertex's SCC
+    Vi roots(n, 0); // gives the root vertex of a vertex's SCC
 
     // second series of depth first searches
     for (auto v : order)
         if (!visited[v]) {
-            std::vector<int> component;
+            Vi component;
             dfs(v, adj_rev, component);
             components.push_back(component);
             int root = *component.begin();

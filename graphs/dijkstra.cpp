@@ -1,13 +1,8 @@
-#include <stdio.h>
-#include <vector>
-#include <queue>
-#include <tuple>
-#include <climits>
-using namespace std;
+#include "../types.h"
 
 // Bellman-Ford: O(V * E). SSSP with negative weights + neg-cycle check.
-void bellman_ford(vector<tuple<int, int, int>>& edges, int n, int start) {
-    vector<int> dist(n, INT_MAX);
+void bellman_ford(V<tuple<int, int, int>>& edges, int n, int start) {
+    Vi dist(n, INT_MAX);
     dist[start] = 0;
     for (int i=0; i<n-1; i++) {
         for (auto &e : edges) {
@@ -31,10 +26,10 @@ void bellman_ford(vector<tuple<int, int, int>>& edges, int n, int start) {
 void dijkstra() {
     int n; scanf("%d", &n);
 
-    vector<vector<pair<int, int>>> neigh(n);
+    V<V<pii>> neigh(n);
     // init neigh
-    vector<int> dist(n, INT_MAX);
-    vector<bool> processed(n, false);
+    Vi dist(n, INT_MAX);
+    Vb processed(n, false);
     priority_queue<pair<int, int>> q;
 
     int start = 0;
